@@ -100,7 +100,7 @@ $username = $user['Username'];
 $email = $user["Email"];
 $phone = $user["Phone"];
 $name = $user['Name'];
-$role = $user["role"];
+$role = $user["Role"];
 $deposit = $user['Deposit'];
 
 // Take username's first two letters, capitalize them, and store them in a variable called $initials

@@ -64,48 +64,255 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Express Travel</title>
-            <link rel="stylesheet" href="./css/register.css">
-        </head>
-        <body>
-            <div class="parent-container">
-                <h1>Sign up</h1>
-                <h4>Enter your details to book a bus ticket</h4>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Express Travel | Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
 
-                <?php if ($error): ?>
-                <p style="background: #F2DEDE; color: #A94442; padding: 10px; width: 500px; 
-                    border-radius: 5px; margin: 5px auto;"><?php echo $error; ?></p>
-                <?php endif; ?>
-                <?php if ($success): ?>
-                <p style="background: #bfeccb; color: #38a66f; padding: 10px; width: 500px; 
-                    border-radius: 5px; margin: 5px auto;"><?php echo $success; ?></p>
-                <?php endif; ?>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
 
-                <form action="register.php" method="POST">
-                    <label>Full Name</label>
-                    <input name="fname" type="text" placeholder='Enter Your full name' required>
-                    <label>Email</label>
-                    <input name="email" type="email" placeholder='Enter Your email address' required>
-                    <label>Username</label>
-                    <input name="uname" type="text" placeholder='Create Your username' required>
-                    <label>Phone</label>
-                    <input name="phone" type="text" placeholder='Enter your phone number' required>
-                    <label>Create a secure password</label>
-                    <input type="password" name="password" placeholder='Enter Your password' required>
-                    <label>Confirm your password</label>
-                    <input type="password" name="cpassword" placeholder='Confirm Your password' required>
-                    <div class="terms-conditions">
-                        <input type="checkbox" style="width: 20px; height: 20px;" required />
-                        <label>By signing up, you are agreeing with our terms and condition.</label>
-                    </div>
-                    <input name="signup_button" value="Sign up" type='submit' />
-                    <h4 id="have-account">Already have an account? <a href="login.php">Log in</a></h4>
-                </form>
-            </div>
-        </body>
-        </html>
+    body {
+  background: linear-gradient(135deg, #00c6ff, #007bff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-x: hidden; /* ✅ only hide horizontal scroll */
+  overflow-y: auto;   /* ✅ allow vertical scroll */
+}
+
+
+    .register-container {
+      background: #ffffff;
+      width: 90%;
+      max-width: 950px;
+      display: flex;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .register-image {
+      flex: 1;
+      background: url("https://static.vecteezy.com/system/resources/previews/026/977/278/large_2x/bus-of-a-beautiful-transportation-with-futuristic-design-ai-generated-photo.jpg")
+        center/cover no-repeat;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 123, 255, 0.45);
+    }
+
+    .register-form {
+      flex: 1;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .brand img {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+    }
+
+    .register-form h2 {
+      color: #007bff;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .register-form p {
+      color: #666;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    form {
+      width: 100%;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      transition: border 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #007bff;
+    }
+
+    .terms {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .terms input {
+      width: 18px;
+      height: 18px;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(120deg, #007bff, #00c6ff);
+      color: #fff;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(120deg, #006ae6, #00b5f5);
+    }
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .bottom-text a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .bottom-text a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .register-container {
+        flex-direction: column;
+        max-width: 500px;
+      }
+      .register-image {
+        height: 200px;
+      }
+      .register-form {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="register-container">
+    <div class="register-image">
+      <div class="overlay"></div>
+    </div>
+
+    <div class="register-form">
+      <div class="brand">
+        <img src="https://www.shutterstock.com/image-vector/bus-icon-vector-template-flat-260nw-1413254132.jpg" alt="bus logo" />
+        <h2>Travel Express</h2>
+      </div>
+      <p>Create your account and start your journey.</p>
+
+      <?php if (isset($error) && $error): ?>
+      <p style="background: #f2dede; color: #a94442; padding: 10px; border-radius: 5px; text-align:center;">
+        <?php echo $error; ?>
+      </p>
+      <?php endif; ?>
+
+      <?php if (isset($success) && $success): ?>
+      <p style="background: #bfeccb; color: #38a66f; padding: 10px; border-radius: 5px; text-align:center;">
+        <?php echo $success; ?>
+      </p>
+      <?php endif; ?>
+
+      <form method="POST" action="register.php">
+        <label for="fname">Full Name</label>
+        <input name="fname" type="text" placeholder="Enter your full name" required />
+
+        <label for="email">Email</label>
+        <input name="email" type="email" placeholder="Enter your email address" required />
+
+        <label for="uname">Username</label>
+        <input name="uname" type="text" placeholder="Create your username" required />
+
+        <label for="phone">Phone Number</label>
+        <input name="phone" type="tel" placeholder="Enter your phone number" required />
+
+        <label for="password">Create Password</label>
+        <input name="password" type="password" placeholder="Enter your password" required />
+
+        <label for="cpassword">Confirm Password</label>
+        <input name="cpassword" type="password" placeholder="Confirm your password" required />
+
+        <div class="terms">
+          <input type="checkbox" required />
+          <label>By signing up, you agree to our terms and conditions.</label>
+        </div>
+
+        <button type="submit" name="signup_button">Sign Up</button>
+      </form>
+
+      <div class="bottom-text">
+        Already have an account? <a href="login.php">Log in</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
