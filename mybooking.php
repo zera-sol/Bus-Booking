@@ -94,120 +94,315 @@ function calculateDaysLeft($departureDate) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Express Travel</title>
-    <link rel="stylesheet" href="./css/navbar.css">
-    <link rel="stylesheet" href="./css/mybooking.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings | Travel Express</title>
+  <link
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9fafc;
+      overflow-x: hidden;
+      padding-top: 80px; /* Space for fixed navbar */
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh; /* Full viewport height */
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      padding: 1rem 2rem;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #007bff !important;
+      font-size: 1.5rem;
+    }
+
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      color: #555;
+      margin-right: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #007bff;
+    }
+
+    /* Bookings Section */
+    .hero-section {
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .hero-section h1 {
+      font-weight: 700;
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .booking-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .booking-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .booking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .booking-header h5 {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .booking-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: white;
+    }
+
+    .booking-status.active {
+      background-color: #28a745;
+    }
+
+    .booking-status.expired {
+      background-color: #dc3545;
+    }
+
+    .booking-info p {
+      margin: 0.3rem 0;
+      color: #555;
+    }
+
+    .booking-info span {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .cancel-button {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .cancel-button:hover {
+      background-color: #b52a37;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #ffffff;
+      margin-top: 60px;
+      padding: 40px 20px;
+      border-top: 1px solid #eee;
+    }
+
+    footer .footer-title {
+      font-weight: 700;
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: #555;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+      color: #007bff;
+    }
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 20px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-<script>
-        function hideMessage() {
-            setTimeout(function() {
-                var messageElement = document.getElementById('message');
-                if (messageElement) {
-                    messageElement.style.display = 'none';
-                }
-            }, 8000); // 5000 milliseconds = 5 seconds
-        }
-
-        window.onload = hideMessage;
-    </script>
 <body>
-    <!-- NavBars of a User -->
-    <div class="navbar">
-        <div class="logo" style="font-weight: bold; font-size: 1.5rem;">Travel Express</div>
-        <div class="laa" style="margin-left: 120px; padding: 5px; border-radius: 5px;"><a href="deposit.php" style="text-decoration: none;">Deposit</a></div>  
-        <div class="laa" style="margin-left: 30px; padding: 5px; border-radius: 5px;"><a href="draft.php" style="text-decoration: none;">Draft</a></div>  
-        <div class="laa" style="margin-left: 30px; padding: 5px; border-radius: 5px;"><a href="mybooking.php" style="text-decoration: none;">Tickets</a></div>
-        <div class="luu" style="width:500px; display: flex; gap:35px; align-items:center; margin-left: 250px;">
-            <a href="edit-user.php" class="not-logout">Profile</a>
-            <a href="homeloggedin.php" class="not-logout">Home</a>            
-            <a href="home.php" style=" background-color: rgb(76, 76, 76); color: white;">Logout</a>
-            <div style="border-radius: 50%; padding: 10px; background-color:rgb(0, 0, 226); color:white; font-weight:bold;"><?php echo htmlspecialchars($initials); ?></div>
-            <div id="balance" style=" color: green; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-weight: bold;"> ETB <?php echo htmlspecialchars($deposit); ?></div>
-        </div>
-    </div>
-    <hr/>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <a class="navbar-brand" href="#">Travel Express</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-    <div class="content">
-        <h1>Your Bookings</h1>
-         
-                <?php if (!empty($message)): ?>
-                    <div class="alert alert-info" id="message"><?php echo htmlspecialchars($message); ?></div>
-                <?php endif; ?>
-                <?php if (empty($bookings)): ?>
-            <p>No bookings found.</p>
-        <?php else: ?>
-            <?php foreach ($bookings as $booking): ?>
-                <?php
-                $daysLeft = calculateDaysLeft($booking['DepartureDate']);
-                $isExpired = $daysLeft < 0;
-                $cost = $booking['Cost'];
-                $tax = $cost * 0.15;
-                $price = $cost - $tax;
-                ?>
-                <div class="ticket <?php echo $isExpired ? 'expired' : ''; ?>">
-                    <h2><span>Booking ID:</span> <?php echo htmlspecialchars($booking['BookingID']); ?></h2>                
-                    <div class="dis-flx">
-                        <div>
-                            <p> <?php echo htmlspecialchars($booking['Name']); ?></p>
-                            <p><span>From:</span> <?php echo htmlspecialchars($booking['Source']); ?></p>
-                            <p><span>Seat:</span> <?php echo htmlspecialchars($booking['SeatNumber']); ?></p>             
-                            <p class="cost"><span>Cost:</span>  ETB <?php echo number_format($price, 2); ?></p>
-                            <p><span>Driver:</span> <?php echo htmlspecialchars($booking['DriverName']); ?></p>   
-                        </div>
-                        <div>
-                            <p> <?php echo htmlspecialchars($booking['DepartureDate']); ?></p>                        
-                            <p><span>To:</span> <?php echo htmlspecialchars($booking['Destination']); ?></p> 
-                            <p class="tax"><span>Tax:</span>  ETB <?php echo number_format($tax, 2); ?></p>
-                            <p class="total bb"><span>Total:</span>  ETB <?php echo number_format($cost, 2); ?></p>
-                            <p><span>Plate No:</span> <?php echo htmlspecialchars($booking['PlateNumber']); ?></p>   
-                        </div>
-                    </div>
-                    <form method="POST" action="mybooking.php">
-                        <input type="hidden" name="bookingID" value="<?php echo htmlspecialchars($booking['BookingID']); ?>">
-                        <button type="submit" class="cancel-button">Cancel Ticket</button>
-                    </form>
-                    <h6>HAVE A WONDERFUL TRIP</h6>
-                </div>
-            <?php endforeach; ?>
-        <?php endif; ?>
-    </div>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="homeloggedin.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.php">Book Ticket</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Destinations</a></li>
 
-    <!-- Footer section of a user -->
-    <footer class="container footer-section" id="footer">
-        <div class="row">
-            <div class="row-box">
-                <div class="footer-title">About Us</div>
-                <ul class="list-unstyled">
-                    <li><a href="#">Company Information</a></li>
-                    <li><a href="#">Career Opportunities</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                </ul>
+        <!-- Dropdown for user avatar -->
+    <li class="nav-item dropdown ml-3">
+      <a
+        class="nav-link dropdown-toggle d-flex align-items-center justify-content-center"
+        href="#"
+        id="userDropdown"
+        role="button"
+        data-toggle="dropdown"
+        aria-haspopup="true"
+        aria-expanded="false"
+        style="border-radius: 50%; width: 45px; height: 45px; background-color: #007bff; color: white; font-weight: bold; text-align: center;"
+      >
+        <?php echo htmlspecialchars($initials); ?>
+      </a>
+      <div class="dropdown-menu dropdown-menu-right shadow" aria-labelledby="userDropdown">
+        <div class="dropdown-item" href="#">Balance: <?php echo htmlspecialchars($deposit); ?> ETB</div>
+        <a class="dropdown-item" href="deposit.php">Deposit</a>
+        <a class="dropdown-item" href="edit-user.php">Profile</a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item text-danger" href="logout.php">Logout</a>
+      </div>
+    </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1>My Bookings</h1>
+    <p class="text-muted">Manage all your tickets and upcoming trips easily.</p>
+  </div>
+
+  <!-- Bookings -->
+  <div class="container">
+    <?php if (empty($bookings)): ?>
+      <p class="text-center text-muted">No bookings found.</p>
+    <?php else: ?>
+      <?php foreach ($bookings as $booking): ?>
+        <?php
+          $daysLeft = calculateDaysLeft($booking['DepartureDate']);
+          $isExpired = $daysLeft < 0;
+          $cost = $booking['Cost'];
+          $tax = $cost * 0.15;
+          $price = $cost - $tax;
+        ?>
+        <div class="booking-card">
+          <div class="booking-header">
+            <h5>Booking ID: <?php echo htmlspecialchars($booking['BookingID']); ?></h5>
+            <div class="booking-status <?php echo $isExpired ? 'expired' : 'active'; ?>">
+              <?php echo $isExpired ? 'Expired' : 'Active'; ?>
             </div>
-            <div class="row-box">
-                <div class="footer-title">Support</div>
-                <ul class="list-unstyled">
-                    <li><a href="#">Customer Service</a></li>
-                    <li><a href="#">FAQs</a></li>
-                    <li><a href="#">Report an Issue</a></li>
-                    <li><a href="#">Travel Alerts</a></li>
-                </ul>
+          </div>
+
+          <div class="row booking-info">
+            <div class="col-md-6">
+              <p><span>Name:</span> <?php echo htmlspecialchars($booking['Name']); ?></p>
+              <p><span>From:</span> <?php echo htmlspecialchars($booking['Source']); ?></p>
+              <p><span>Seat:</span> <?php echo htmlspecialchars($booking['SeatNumber']); ?></p>
+              <p><span>Driver:</span> <?php echo htmlspecialchars($booking['DriverName']); ?></p>
             </div>
-            <div class="row-box">
-                <div class="footer-title">Contact Us</div>
-                <ul class="list-unstyled">
-                    <li><a href="#">Email Us</a></li>
-                    <li><a href="#">Call Us</a></li>
-                    <li><a href="#">Follow Us</a></li>
-                    <li><a href="#">Locations</a></li>
-                </ul>
+            <div class="col-md-6">
+              <p><span>Date:</span> <?php echo htmlspecialchars($booking['DepartureDate']); ?></p>
+              <p><span>To:</span> <?php echo htmlspecialchars($booking['Destination']); ?></p>
+              <p><span>Tax:</span> ETB <?php echo number_format($tax, 2); ?></p>
+              <p><span>Total:</span> <strong>ETB <?php echo number_format($cost, 2); ?></strong></p>
             </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <form method="POST" action="mybooking.php" class="mb-0">
+              <input type="hidden" name="bookingID" value="<?php echo htmlspecialchars($booking['BookingID']); ?>" />
+              <button type="submit" class="cancel-button">Cancel Ticket</button>
+            </form>
+            <small class="text-muted">Have a wonderful trip! ✈️</small>
+          </div>
         </div>
-        <div class="bottom-text">
-            &copy; 2023 Travel Express. All rights reserved.
+      <?php endforeach; ?>
+    <?php endif; ?>
+  </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="footer-title">About Us</div>
+          <ul class="list-unstyled">
+            <li><a href="#">Company Information</a></li>
+            <li><a href="#">Career Opportunities</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
         </div>
-    </footer>
+        <div class="col-md-4 mb-4">
+          <div class="footer-title">Support</div>
+          <ul class="list-unstyled">
+            <li><a href="#">Customer Service</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Report an Issue</a></li>
+            <li><a href="#">Travel Alerts</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="footer-title">Contact Us</div>
+          <ul class="list-unstyled">
+            <li><a href="#">Email Us</a></li>
+            <li><a href="#">Call Us</a></li>
+            <li><a href="#">Follow Us</a></li>
+            <li><a href="#">Locations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom-text">
+        &copy; 2023 Travel Express. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
