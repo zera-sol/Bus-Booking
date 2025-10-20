@@ -133,28 +133,135 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     /* Navbar */
     .navbar-custom {
-      background-color: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-      padding: 1rem 2rem;
-      z-index: 1000;
-    }
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 1rem 2rem;
+}
 
-    .navbar-brand {
-      font-weight: 700;
-      color: #007bff !important;
-      font-size: 1.5rem;
-    }
+.navbar-brand {
+  font-weight: 700;
+  color: #007bff !important;
+  font-size: 1.5rem;
+}
 
-    .navbar-nav .nav-link {
-      font-weight: 500;
-      color: #555;
-      margin-right: 1rem;
-      transition: color 0.3s ease;
-    }
+.nav-link {
+  color: #555 !important;
+  font-weight: 500;
+  margin-right: 1rem;
+  transition: color 0.3s;
+}
 
-    .navbar-nav .nav-link:hover {
-      color: #007bff;
-    }
+.nav-link:hover {
+  color: #007bff !important;
+}
+
+/* ---- Sidebar Styles ---- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: white;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  transition: left 0.3s ease;
+  z-index: 1050;
+  padding: 1.5rem;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sidebar-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #007bff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0 auto 1rem;
+}
+
+.sidebar-header h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sidebar-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.8rem 0;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid #eee;
+  transition: color 0.3s;
+}
+
+.sidebar a:hover {
+  color: #007bff;
+}
+
+.sidebar .logout {
+  color: #dc3545;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+/* Overlay when sidebar active */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1040;
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+/* Sidebar toggle button (mobile only) */
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #007bff;
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .menu-btn {
+    display: block;
+    margin-right: 1rem;
+  }
+
+  .navbar-brand {
+    margin-left: auto;
+  }
+
+  .navbar-nav {
+    display: none !important;
+  }
+}
 
     /* Booking card */
     .booking-card {
@@ -253,43 +360,57 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     /* Footer */
-    footer {
-      background: #f1f5f9;
-      padding: 40px 0;
-      border-top: 1px solid #e5e7eb;
-      margin-top: auto;
-    }
-    footer .footer-title {
-      font-weight: bold;
-      color: #007bff;
-      margin-bottom: 10px;
-    }
-    footer a {
-      color: #333;
-      text-decoration: none;
-    }
-    footer a:hover {
-      color: #007bff;
-    }
-    .bottom-text {
-      text-align: center;
-      padding-top: 20px;
-      color: #777;
-    }
+.footer {
+  background: #007bff;
+  color: white;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.footer a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+.footer a:hover {
+  opacity: 1;
+}
+
+.footer p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
   </style>
 </head>
 <body>
+  <!-- Sidebar (Mobile) -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-avatar"><?php echo htmlspecialchars($initials); ?></div>
+      <h5><?php echo htmlspecialchars($username ?? 'User'); ?></h5>
+      <p>Balance: <?php echo htmlspecialchars($deposit); ?> ETB</p>
+    </div>
+    <a href="homeloggedin.php">Home</a>
+    <a href="booking.php">Book Ticket</a>
+    <a href="#">Destinations</a>
+    <a href="deposit.php">Deposit</a>
+    <a href="edit-user.php">Profile</a>
+    <a href="mybooking.php">My Bookings</a>
+    <a href="logout.php" class="logout">Logout</a>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <!-- Sidebar Toggle Button for Mobile -->
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+
     <a class="navbar-brand" href="#">Travel Express</a>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-toggle="collapse"
-      data-target="#navbarNav"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
 
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
       <ul class="navbar-nav align-items-center">
@@ -297,7 +418,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <li class="nav-item"><a class="nav-link" href="booking.php">Book Ticket</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Destinations</a></li>
 
-        <!-- Dropdown for user avatar -->
+        <!-- Dropdown for desktop -->
         <li class="nav-item dropdown ml-3">
           <a
             class="nav-link dropdown-toggle d-flex align-items-center justify-content-center"
@@ -307,25 +428,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             data-toggle="dropdown"
             aria-haspopup="true"
             aria-expanded="false"
-            style="
-              border-radius: 50%;
-              width: 45px;
-              height: 45px;
-              background-color: #0056b3;
-              color: white;
-              font-weight: bold;
-              text-align: center;
-            "
+            style="border-radius: 50%; width: 45px; height: 45px; background-color: #007bff; color: white; font-weight: bold; text-align: center;"
           >
             <?php echo htmlspecialchars($initials); ?>
           </a>
-          <div
-            class="dropdown-menu dropdown-menu-right shadow"
-            aria-labelledby="userDropdown"
-          >
-            <div class="dropdown-item">
-              Balance: <?php echo htmlspecialchars($deposit); ?> ETB
-            </div>
+          <div class="dropdown-menu dropdown-menu-right shadow" aria-labelledby="userDropdown">
+            <div class="dropdown-item" href="#">Balance: <?php echo htmlspecialchars($deposit); ?> ETB</div>
             <a class="dropdown-item" href="deposit.php">Deposit</a>
             <a class="dropdown-item" href="edit-user.php">Profile</a>
             <a class="dropdown-item" href="mybooking.php">My Bookings</a>
@@ -468,47 +576,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   </main>
 
   <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="row text-center text-md-left">
-        <div class="col-md-4 mb-4">
-          <div class="footer-title">About Us</div>
-          <ul class="list-unstyled">
-            <li><a href="#">Company Information</a></li>
-            <li><a href="#">Career Opportunities</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms & Conditions</a></li>
-          </ul>
-        </div>
-        <div class="col-md-4 mb-4">
-          <div class="footer-title">Support</div>
-          <ul class="list-unstyled">
-            <li><a href="#">Customer Service</a></li>
-            <li><a href="#">FAQs</a></li>
-            <li><a href="#">Report an Issue</a></li>
-            <li><a href="#">Travel Alerts</a></li>
-          </ul>
-        </div>
-        <div class="col-md-4 mb-4">
-          <div class="footer-title">Contact Us</div>
-          <ul class="list-unstyled">
-            <li><a href="#">Email Us</a></li>
-            <li><a href="#">Call Us</a></li>
-            <li><a href="#">Follow Us</a></li>
-            <li><a href="#">Locations</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bottom-text">
-        &copy; 2025 Travel Express. All rights reserved.
-      </div>
+  <footer class="footer">
+    <div>
+      <a href="#">About</a>
+      <a href="#">Support</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
     </div>
+    <p>&copy; 2025 Travel Express. All Rights Reserved.</p>
   </footer>
 
   <!-- Bootstrap JS -->
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Sidebar Script -->
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const menuBtn = document.getElementById('menuBtn');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+  </script>
 </body>
 </html>
 

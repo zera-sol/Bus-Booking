@@ -45,46 +45,62 @@ $initials = strtoupper(substr($username, 0, 2));
 
 <body>
 
+  <!-- Sidebar (Mobile) -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-avatar"><?php echo htmlspecialchars($initials); ?></div>
+      <h5><?php echo htmlspecialchars($username ?? 'User'); ?></h5>
+      <p>Balance: <?php echo htmlspecialchars($deposit); ?> ETB</p>
+    </div>
+    <a href="#">Home</a>
+    <a href="booking.php">Book Ticket</a>
+    <a href="#">Destinations</a>
+    <a href="deposit.php">Deposit</a>
+    <a href="edit-user.php">Profile</a>
+    <a href="mybooking.php">My Bookings</a>
+    <a href="logout.php" class="logout">Logout</a>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <!-- Sidebar Toggle Button for Mobile -->
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+
     <a class="navbar-brand" href="#">Travel Express</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
 
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-  <ul class="navbar-nav align-items-center">
-    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-    <!-- <li class="nav-item"><a class="nav-link" href="edit-user.php">Profile</a></li> -->
-    <li class="nav-item"><a class="nav-link" href="booking.php">Book Ticket</a></li>
-    <li class="nav-item"><a class="nav-link" href="#">Destinations</a></li>
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.php">Book Ticket</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Destinations</a></li>
 
-    <!-- Dropdown for user avatar -->
-    <li class="nav-item dropdown ml-3">
-      <a
-        class="nav-link dropdown-toggle d-flex align-items-center justify-content-center"
-        href="#"
-        id="userDropdown"
-        role="button"
-        data-toggle="dropdown"
-        aria-haspopup="true"
-        aria-expanded="false"
-        style="border-radius: 50%; width: 45px; height: 45px; background-color: #007bff; color: white; font-weight: bold; text-align: center;"
-      >
-        <?php echo htmlspecialchars($initials); ?>
-      </a>
-      <div class="dropdown-menu dropdown-menu-right shadow" aria-labelledby="userDropdown">
-        <div class="dropdown-item" href="#">Balance: <?php echo htmlspecialchars($deposit); ?> ETB</div>
-        <a class="dropdown-item" href="deposit.php">Deposit</a>
-        <a class="dropdown-item" href="edit-user.php">Profile</a>
-        <a class="dropdown-item" href="mybooking.php">My Bookings</a>
-        <div class="dropdown-divider"></div>
-        <a class="dropdown-item text-danger" href="logout.php">Logout</a>
-      </div>
-    </li>
-  </ul>
-</div>
-
+        <!-- Dropdown for desktop -->
+        <li class="nav-item dropdown ml-3">
+          <a
+            class="nav-link dropdown-toggle d-flex align-items-center justify-content-center"
+            href="#"
+            id="userDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            style="border-radius: 50%; width: 45px; height: 45px; background-color: #007bff; color: white; font-weight: bold; text-align: center;"
+          >
+            <?php echo htmlspecialchars($initials); ?>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right shadow" aria-labelledby="userDropdown">
+            <div class="dropdown-item" href="#">Balance: <?php echo htmlspecialchars($deposit); ?> ETB</div>
+            <a class="dropdown-item" href="deposit.php">Deposit</a>
+            <a class="dropdown-item" href="edit-user.php">Profile</a>
+            <a class="dropdown-item" href="mybooking.php">My Bookings</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item text-danger" href="logout.php">Logout</a>
+          </div>
+        </li>
+      </ul>
+    </div>
   </nav>
 
   <!-- Hero -->
@@ -95,8 +111,8 @@ $initials = strtoupper(substr($username, 0, 2));
       <img src="https://static.vecteezy.com/system/resources/previews/026/977/278/large_2x/bus-of-a-beautiful-transportation-with-futuristic-design-ai-generated-photo.jpg" alt="Luxury Bus" />
     </div>
   </section>
-
-  <!-- Features -->
+  
+   <!-- Features -->
   <section class="features">
     <div class="container">
       <h2>Why Travel With Us?</h2>
@@ -122,7 +138,7 @@ $initials = strtoupper(substr($username, 0, 2));
         </div>
         <div class="col-md-4 mb-4">
           <div class="card feature-card">
-            <img src="https://images.unsplash.com/photo-1486308510493-aa64833634ef" alt="Tracking" />
+            <img src="images/smart-tracking.jpg" alt="Tracking" />
             <div class="card-body">
               <h5>Smart Tracking</h5>
               <p>Track your bus in real time with our GPS-powered app.</p>
@@ -160,6 +176,7 @@ $initials = strtoupper(substr($username, 0, 2));
     </div>
   </section>
 
+
   <!-- Footer -->
   <footer class="footer">
     <div>
@@ -175,6 +192,22 @@ $initials = strtoupper(substr($username, 0, 2));
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
 
+  <!-- Sidebar Script -->
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const menuBtn = document.getElementById('menuBtn');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+  </script>
 </body>
 </html>
 

@@ -1,187 +1,295 @@
 body {
-    font-family: 'Poppins', sans-serif;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    background-color: #f8f9fc;
-    color: #333;
-  }
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #f8f9fc;
+  color: #333;
+}
 
-  /* Navbar */
-  .navbar-custom {
-    background: white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    padding: 1rem 2rem;
+.navbar-custom {
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 1rem 2rem;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #007bff !important;
+  font-size: 1.5rem;
+}
+
+.nav-link {
+  color: #555 !important;
+  font-weight: 500;
+  margin-right: 1rem;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #007bff !important;
+}
+
+/* ---- Sidebar Styles ---- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: white;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  transition: left 0.3s ease;
+  z-index: 1050;
+  padding: 1.5rem;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sidebar-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #007bff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0 auto 1rem;
+}
+
+.sidebar-header h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sidebar-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.8rem 0;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid #eee;
+  transition: color 0.3s;
+}
+
+.sidebar a:hover {
+  color: #007bff;
+}
+
+.sidebar .logout {
+  color: #dc3545;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+/* Overlay when sidebar active */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1040;
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+/* Sidebar toggle button (mobile only) */
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #007bff;
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .menu-btn {
+    display: block;
+    margin-right: 1rem;
   }
 
   .navbar-brand {
-    font-weight: 700;
-    color: #007bff !important;
-    font-size: 1.5rem;
+    margin-left: auto;
   }
 
-  .nav-link {
-    color: #555 !important;
-    font-weight: 500;
-    margin-right: 1rem;
-    transition: color 0.3s;
+  .navbar-nav {
+    display: none !important;
   }
+}
 
-  .nav-link:hover {
-    color: #007bff !important;
-  }
+/* Hero Section */
+.hero {
+  background: linear-gradient(120deg, #007bff, #00c6ff);
+  color: white;
+  text-align: center;
+  padding: 6rem 1rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
 
-  /* Hero Section */
-  .hero {
-    background: linear-gradient(120deg, #007bff, #00c6ff);
-    color: white;
-    text-align: center;
-    padding: 6rem 1rem 5rem;
-    position: relative;
-    overflow: hidden;
-  }
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  animation: fadeInDown 1s ease;
+}
 
-  .hero h1 {
-    font-size: 2.8rem;
-    font-weight: 700;
-    animation: fadeInDown 1s ease;
-  }
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  opacity: 0.9;
+  animation: fadeIn 1.5s ease;
+}
 
-  .hero p {
-    font-size: 1.2rem;
-    margin-top: 1rem;
-    opacity: 0.9;
-    animation: fadeIn 1.5s ease;
-  }
+.hero img {
+  width: 90%;
+  max-width: 700px;
+  margin-top: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeInUp 1.5s ease;
+}
 
-  .hero img {
-    width: 90%;
-    max-width: 700px;
-    margin-top: 3rem;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    animation: fadeInUp 1.5s ease;
-  }
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-  @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* Features */
+.features {
+  text-align: center;
+  padding: 5rem 1rem;
+  background: #fff;
+}
 
-  /* Features */
-  .features {
-    text-align: center;
-    padding: 5rem 1rem;
-    background: #fff;
-  }
+.features h2 {
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 0.5rem;
+}
 
-  .features h2 {
-    font-weight: 700;
-    color: #007bff;
-    margin-bottom: 0.5rem;
-  }
+.features p.lead {
+  color: #666;
+  margin-bottom: 3rem;
+}
 
-  .features p.lead {
-    color: #666;
-    margin-bottom: 3rem;
-  }
+.feature-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #f9fbff;
+}
 
-  .feature-card {
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background: #f9fbff;
-  }
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
 
-  .feature-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  }
+.feature-card img {
+  height: 200px;
+  object-fit: cover;
+}
 
-  .feature-card img {
-    height: 200px;
-    object-fit: cover;
-  }
+.feature-card .card-body {
+  padding: 1.5rem;
+}
 
-  .feature-card .card-body {
-    padding: 1.5rem;
-  }
+.feature-card h5 {
+  font-weight: 600;
+  color: #007bff;
+}
 
-  .feature-card h5 {
-    font-weight: 600;
-    color: #007bff;
-  }
+/* Popular Destinations */
+.destinations {
+  background: #f8f9fc;
+  text-align: center;
+  padding: 5rem 1rem;
+}
 
-  /* Popular Destinations */
-  .destinations {
-    background: #f8f9fc;
-    text-align: center;
-    padding: 5rem 1rem;
-  }
+.destinations h2 {
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 1rem;
+}
 
-  .destinations h2 {
-    font-weight: 700;
-    color: #007bff;
-    margin-bottom: 1rem;
-  }
+.destination-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+}
 
-  .destination-card {
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    position: relative;
-    transition: transform 0.3s ease;
-  }
+.destination-card:hover {
+  transform: scale(1.03);
+}
 
-  .destination-card:hover {
-    transform: scale(1.03);
-  }
+.destination-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  filter: brightness(80%);
+}
 
-  .destination-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    filter: brightness(80%);
-  }
+.destination-name {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  font-weight: 600;
+  font-size: 1.3rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
 
-  .destination-name {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    color: white;
-    font-weight: 600;
-    font-size: 1.3rem;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  }
+/* Footer */
+.footer {
+  background: #007bff;
+  color: white;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
 
-  /* Footer */
-  .footer {
-    background: #007bff;
-    color: white;
-    text-align: center;
-    padding: 2.5rem 1rem;
-  }
+.footer a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
 
-  .footer a {
-    color: white;
-    text-decoration: none;
-    margin: 0 10px;
-    opacity: 0.9;
-    transition: opacity 0.3s;
-  }
+.footer a:hover {
+  opacity: 1;
+}
 
-  .footer a:hover {
-    opacity: 1;
-  }
+.footer p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
 
-  .footer p {
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    opacity: 0.8;
-  }
