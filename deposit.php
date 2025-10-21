@@ -30,30 +30,57 @@ $deposit = $user["Deposit"];
 // Take username's first two letters, capitalize them, and store them in a variable called $initials
 $initials = strtoupper(substr($username, 0, 2));
 
+// Your Imgbb API key
+$imgbbApiKey = '1bf4c4683ef21ecb3195ad859172231a';
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
-        // Get the amount from the form
         $amount = $_POST['amount'];
 
-        // Handle the file upload
         if (isset($_FILES['receipt']) && $_FILES['receipt']['error'] == UPLOAD_ERR_OK) {
-            $receipt = $_FILES['receipt']['tmp_name'];
-            $receiptContent = file_get_contents($receipt);
+            $receiptTmpPath = $_FILES['receipt']['tmp_name'];
 
-            // Prepare the SQL statement
+            // Convert image to base64
+            $imageData = base64_encode(file_get_contents($receiptTmpPath));
+
+            // Upload to ImgBB
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, "https://api.imgbb.com/1/upload?expiration=600&key=$imgbbApiKey");
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, [
+                'image' => $imageData
+            ]);
+
+            $response = curl_exec($ch);
+            $error = curl_error($ch);
+            curl_close($ch);
+
+            if ($error) {
+                throw new Exception("Error uploading to Imgbb: $error");
+            }
+
+            $responseData = json_decode($response, true);
+
+            if (!isset($responseData['data']['url'])) {
+                throw new Exception("Invalid Imgbb response: " . $response);
+            }
+
+            $imageUrl = $responseData['data']['url'];
+
+            // Store the image URL in your database instead of binary data
             $query = "INSERT INTO deposit (Amount, Receipt, IsVerified, UserID) VALUES (:amount, :receipt, :isVerified, :id)";
             $stmt = $conn->prepare($query);
             $stmt->bindParam(':amount', $amount);
-            $stmt->bindParam(':receipt', $receiptContent, PDO::PARAM_LOB);
+            $stmt->bindParam(':receipt', $imageUrl);
             $stmt->bindValue(':isVerified', false, PDO::PARAM_BOOL);
             $stmt->bindParam(':id', $id);
 
-            // Execute the statement
             if ($stmt->execute()) {
                 $_SESSION['message'] = "Deposit information uploaded successfully.";
                 $_SESSION['message_type'] = "success";
             } else {
-                $_SESSION['message'] = "There was an error uploading the deposit information.";
+                $_SESSION['message'] = "There was an error saving deposit info to the database.";
                 $_SESSION['message_type'] = "error";
             }
         } else {
@@ -64,10 +91,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['message'] = "An error occurred: " . $e->getMessage();
         $_SESSION['message_type'] = "error";
     }
+
     header("Location: deposit.php");
     exit();
 }
 ?>
+
 
 
 <!DOCTYPE html>
